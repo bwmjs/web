@@ -59,7 +59,7 @@ function ImagePicker({ title, file, onChange, disabled, t }) {
 
 function Header({ language, setLanguage, t }) {
   return <header className="shell site-header">
-    <div className="brand"><img src={import.meta.env.BASE_URL + 'logo.svg'} width="42" height="42" alt="" />bwm</div>
+    <div className="brand"><img src={import.meta.env.BASE_URL + 'logo.svg'} width="42" height="42" alt="" />bwm.js</div>
     <div className="languages" role="group" aria-label={t('language')}>
       <Icon name="globe" />
       <button type="button" lang="zh-CN" aria-pressed={language === 'zh'} onClick={() => setLanguage('zh')}>中文</button>

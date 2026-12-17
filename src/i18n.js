@@ -1,6 +1,6 @@
 const messages = {
   zh: {
-    documentTitle: 'bwm · 图片水印',
+    documentTitle: 'bwm.js · 图片水印',
     description: '在浏览器中嵌入和提取图片盲水印。',
     language: '界面语言',
     github: '在 GitHub 上查看 bwm',
@@ -62,7 +62,7 @@ const messages = {
     failure: detail => `处理失败：${detail}`,
   },
   en: {
-    documentTitle: 'bwm · Image Watermarks',
+    documentTitle: 'bwm.js · Image Watermarks',
     description: 'Embed and extract invisible image watermarks in your browser.',
     language: 'Interface language',
     github: 'View bwm on GitHub',
