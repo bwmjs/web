@@ -132,7 +132,7 @@ export function initialLanguage() {
   } catch {
     // The language selector still works when storage is unavailable.
   }
-  return navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+  return 'en';
 }
 
 export function applyLanguage(language) {
