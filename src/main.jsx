@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { About } from './About.jsx';
 import { runWatermark } from './watermark.js';
 import { applyLanguage, initialLanguage, translate } from './i18n.js';
 import './style.css';
@@ -78,7 +79,7 @@ function App() {
   const t = translate(language);
   useEffect(() => applyLanguage(language), [language]);
 
-  const [action, setAction] = useState('embed');
+  const [action, setAction] = useState('about');
   const [mode, setMode] = useState('text');
   const [carrier, setCarrier] = useState(null);
   const [watermark, setWatermark] = useState(null);
@@ -180,10 +181,11 @@ function App() {
     <Header language={language} setLanguage={setLanguage} t={t} />
     <main className="shell">
       <nav className="switcher" aria-label={t('action')}>
-        {['embed', 'extract'].map(key =>
+        {['about', 'embed', 'extract'].map(key =>
           <button key={key} type="button" aria-pressed={action === key} disabled={busy}
             onClick={() => { if (key !== action) { setAction(key); resetFeedback(); } }}>{t(key)}</button>)}
       </nav>
+      {action === 'about' ? <About t={t} onEmbed={() => setAction('embed')} /> :
       <div className="workspace">
         <section className="panel">
           <h2>{embedding ? t('embedSettings') : t('extractSettings')}</h2>
@@ -242,7 +244,7 @@ function App() {
             <p>{busy ? t('processingHint') : embedding ? t('embedHint') : t('extractHint')}</p>
           </div>}
         </section>
-      </div>
+      </div>}
       <footer><Icon name="lock" />{t('local')}</footer>
     </main>
   </>;
